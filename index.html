@@ -19,11 +19,15 @@ h1,h2,h3,button,.jua{font-family:Jua,'Noto Sans KR',sans-serif;font-weight:400;l
 h1{font-size:clamp(38px,6vw,60px);color:#fff}h2{font-size:clamp(30px,4.4vw,42px)}h3{font-size:22px}p{margin:0}
 .in{max-width:1080px;margin:auto}
 section{padding:clamp(36px,6vw,68px) max(5vw,16px)}
-.hero{position:relative;padding-top:32px;overflow:hidden}
+.hero{position:relative;padding-top:32px;overflow:hidden;isolation:isolate}
 .hero .in{position:relative;display:grid;grid-template-columns:1fr 370px;gap:32px}
 [hidden]{display:none!important}
 .hero p{color:#fff;font-size:18px;margin-top:12px}
-.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene{position:absolute;inset:0;width:100%;height:100%}.sky{background:linear-gradient(#e93b2b,#ff7d56)}.hills{z-index:1}
+/* 해는 언덕 뒤, 양과 글씨는 언덕 앞. 양의 크기는 화면 너비가 아니라 글씨 아래 남는 자리에 맞춘다 */
+.top{position:relative}.top h1,.top p,.lamb,.hero form{position:relative;z-index:2}
+.lamb{position:absolute;left:0;bottom:0;width:min(74%,410px)}
+.sun{position:absolute;right:4%;bottom:24%;width:min(40%,250px);aspect-ratio:1;border-radius:50%;background:#ffd23c;box-shadow:0 0 0 clamp(16px,3vw,38px) #ffd23c38}
 form{background:#fff;border-radius:28px;padding:22px;display:grid;gap:14px;align-self:start}
 label,legend{font-weight:700;font-size:14px;padding:0}
 fieldset{border:0;margin:0;padding:0}
@@ -75,15 +79,16 @@ small,.sm{font-size:13.5px;line-height:1.5;font-weight:400}
 .bt{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
 .alt{background:var(--ink);color:#fff}
 footer{background:var(--ink);color:#fff;padding:26px max(5vw,16px)}footer p{max-width:70ch}
-@media(max-width:820px){.hero .in,.who .in,.two,.share .in,.duo .in{grid-template-columns:1fr}.hero .in{gap:0}.hero .top{min-height:clamp(330px,60vw,430px)}.scene{height:clamp(390px,72vw,520px)}.who svg{max-width:240px;margin:auto}.share img{max-width:340px}}
+@media(max-width:820px){.hero .in,.who .in,.two,.share .in,.duo .in{grid-template-columns:1fr}.hero .in{gap:0}.hero .top{min-height:clamp(330px,60vw,430px)}.scene{height:clamp(390px,72vw,520px)}.lamb{width:min(62%,270px)}.sun{width:clamp(96px,26vw,130px);bottom:20%}.who svg{max-width:240px;margin:auto}.share img{max-width:340px}}
 @media(max-width:600px){.mon{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#sheep{animation:b 3s ease-in-out infinite}@keyframes b{50%{transform:translateY(-7px)}}}
 </style></head><body>
 <section class="hero">
- <svg class="scene" id="scene" viewBox="0 0 900 620" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
-  <defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="#e93b2b"/><stop offset="1" stop-color="#ff7d56"/></linearGradient></defs>
-  <path fill="url(#sk)" d="M0 0h900v620H0z"/><circle cx="420" cy="392" r="100" fill="#ffd23c"/><circle cx="420" cy="392" r="128" fill="#ffd23c" opacity=".22"/>
-  <path d="M0 430q130-90 290-10t330-30 280 20v210H0z" fill="#ffa58f"/><path d="M0 500q210-90 430-10t470-20v150H0z" fill="#ffd5da"/>
+ <div class="scene sky"></div>
+ <svg class="scene hills" viewBox="0 0 900 620" preserveAspectRatio="none" aria-hidden="true"><path d="M0 430q130-90 290-10t330-30 280 20v210H0z" fill="#ffa58f"/><path d="M0 500q210-90 430-10t470-20v150H0z" fill="#ffd5da"/></svg>
+ <div class="in"><div class="top"><h1>말랑 사주</h1><p>2027년은 붉은 양의 해.<br>생일을 넣고 내 캐릭터와 새해 운을 만나요.</p>
+ <div class="sun"></div>
+ <svg class="lamb" viewBox="64 335 312 235" aria-hidden="true">
   <ellipse cx="238" cy="553" rx="128" ry="13" fill="#eda9b2"/>
   <g id="sheep"><g stroke="#3b1016" stroke-width="15" stroke-linecap="round"><path d="M185 500v48M222 505v45M270 505v45M302 498v48"/></g>
    <g fill="#e9c9c6"><circle cx="172" cy="466" r="44"/><circle cx="222" cy="484" r="46"/><circle cx="280" cy="482" r="44"/><circle cx="318" cy="455" r="40"/></g>
@@ -92,8 +97,7 @@ footer{background:var(--ink);color:#fff;padding:26px max(5vw,16px)}footer p{max-
    <ellipse cx="153" cy="430" rx="46" ry="52" fill="#5a2028"/><g fill="#fffaf5"><circle cx="128" cy="382" r="22"/><circle cx="155" cy="372" r="26"/><circle cx="182" cy="384" r="22"/></g>
    <path d="M112 398q-32-8-28-36 20-8 28 10M196 398q32-8 28-36-20-8-28 10" fill="none" stroke="#ffd23c" stroke-width="12" stroke-linecap="round"/>
    <g fill="#fff"><circle cx="136" cy="428" r="8"/><circle cx="170" cy="428" r="8"/></g><path d="M144 450q9 9 18 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="121" cy="446" r="8" fill="#ee4430"/><circle cx="185" cy="446" r="8" fill="#ee4430"/></g>
- </svg>
- <div class="in"><div class="top"><h1>말랑 사주</h1><p>2027년은 붉은 양의 해.<br>생일을 넣고 내 캐릭터와 새해 운을 만나요.</p></div>
+ </svg></div>
  <form id="f">
   <label>이름이나 별명<input id="nick" maxlength="10" placeholder="안 써도 돼요" autocomplete="off"></label>
   <fieldset><legend>달력</legend><div class="seg"><label><input type="radio" name="cal" id="cal-solar" value="solar" checked><span>양력</span></label><label><input type="radio" name="cal" id="cal-lunar" value="lunar"><span>음력</span></label><label><input type="radio" name="cal" id="cal-leap" value="leap"><span>음력 윤달</span></label></div></fieldset>
