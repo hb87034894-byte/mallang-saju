@@ -157,6 +157,11 @@ const drawDuo = async me => {
   $('duo-img').src = c.toDataURL('image/png');
 };
 
+// 맨 위로 가는 버튼: 조금 내려왔을 때만 보인다
+const upBtn = () => $('up').classList.toggle('on', scrollY > 500);
+addEventListener('scroll', upBtn, { passive: true }); upBtn();
+$('up').onclick = () => scrollTo(0, 0);
+
 const opt = (id, a, b, u, sel, step = 1) => { let h = ''; for (let i = a; step > 0 ? i <= b : i >= b; i += step) h += `<option value="${i}"${i === sel ? ' selected' : ''}>${i}${u}</option>`; $(id).innerHTML = h; };
 opt('yy', now.getFullYear(), 1920, '년', 2000, -1); opt('mm', 1, 12, '월', 1); opt('dd', 1, 31, '일', 1); opt('hh', 0, 23, '시', 12); opt('mi', 0, 59, '분', 0);
 opt('p-yy', now.getFullYear(), 1920, '년', 2000, -1); opt('p-mm', 1, 12, '월', 1); opt('p-dd', 1, 31, '일', 1); opt('p-hh', 0, 23, '시', 12); opt('p-mi', 0, 59, '분', 0);
