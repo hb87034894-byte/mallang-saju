@@ -126,12 +126,21 @@ const Deep = (() => {
     const w = groups[2], money = [t.money];
     if (w === 1 || w === 2) money.push(MONEY[0][w - 1]); else money.push(...pick([2]));
     if (groups[1] >= 1 && w >= 1) money.push(MONEY[1]); if (groups[0] >= 2 && groups[0] > w) money.push(MONEY[2]);
+    // 12운성: 일간마다 장생 자리에서 양은 앞으로, 음은 뒤로 센다
+    const from = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3][me], stage = me % 2 ? (from - D.b + 12) % 12 : (D.b - from + 12) % 12;
+    const kin = x => (x - e + 5) % 5, weigh = groups.map((g, k) => g + (kin(S.BE[M.b]) === k ? 1.5 : 0)), lead = weigh.indexOf(Math.max(...weigh));
+    const few = Math.min(...r.el.filter((v, i) => i !== e)), lack = r.el.findIndex((v, i) => i !== e && v === few); // 내 오행은 빼고 고른다
+    const life = col.flatMap((p, i) => p ? [`<b>${MORE.lifeName[i]} ${J[p.b]}.</b> ${MORE.life[i][kin(S.BE[p.b])]}`] : ['<b>말년.</b> 태어난 시간을 알면 시지로 말년의 모습까지 볼 수 있어요.']);
     const topics = [
       ['타고난 기질', [SEASON[e][season], POWER[power]]],
-      ['연애와 가까운 사이', [t.love, LOVE[bg(D)]]],
-      ['일과 재능', [t.work, WORK[bg(M)], ...pick([1, 3])]],
-      ['돈을 대하는 법', [money[0], money.slice(1).join(' ')]],
-      ['사람과 배움', [...pick([0, 4]), ...(pairs.length ? pairs : ['여덟 글자의 땅 글자끼리 크게 부딪히거나 얽히지 않아요. 집안, 일, 관계를 각각 차분하게 꾸려 가는 편이에요.'])]]
+      [`${G[me]}${J[D.b]} 일주의 마음`, [MORE.day[D.b], `힘의 모양으로는 <b>${MORE.stageName[stage]}</b>에 해당해요. ${MORE.stage[stage]}`]],
+      ['강점과 조심할 점', [`<b>강점.</b> ${MORE.lead[lead][0]}`, `<b>조심할 점.</b> ${MORE.lead[lead][1]}`]],
+      ['인생의 네 계절', life],
+      ['연애와 가까운 사이', [t.love, LOVE[bg(D)], `끌리기 쉬운 사람은 ${Duo.jo(MORE.charm[lack], '이에요', '예요')}. 내 사주에 부족한 ${TXT.elName[lack]} 기운을 채워 주거든요.`, `다툴 때 나는 ${MORE.fight[e]}. 상대가 ${MORE.sorry[e]} 마음이 빨리 풀려요. 이 사용법을 미리 알려 주면 다툼이 절반으로 줄어요.`]],
+      ['일과 재능', [t.work, WORK[bg(M)], ...pick([1, 3]), { strong: '일할 때는 재량이 있는 자리가 잘 맞아요. 작은 팀이라도 내가 정할 수 있는 범위가 있으면 의욕이 살아나요. 결정 전에 다른 사람의 의견을 한 번 묻는 습관이 실수를 크게 줄여 줘요.', mid: '일할 때는 이끄는 역할과 돕는 역할을 모두 해낼 수 있어요. 여러 사람 사이를 잇는 자리에서 특히 돋보여요. 이것저것 맡다 색이 흐려지지 않게 대표할 만한 분야 하나를 정하세요.', weak: '일할 때는 좋은 상사와 동료가 있는 환경이 성과를 좌우해요. 혼자 떠맡기보다 체계가 있는 곳에서 실력이 더 잘 드러나요. 쉬는 시간도 업무 일정처럼 적어 두고 지키세요.' }[power]]],
+      ['돈을 대하는 법', [money[0], money.slice(1).join(' '), { strong: '기운이 넉넉해 큰돈을 다룰 배짱이 있어요. 그만큼 한 번에 크게 걸고 싶은 마음도 생기니, 잃어도 괜찮은 금액을 먼저 정하고 움직이세요.', mid: '벌기와 지키기의 균형을 잡을 수 있어요. 생활비, 비상금, 즐기는 돈을 세 칸으로 나눠 두면 돈 걱정이 눈에 띄게 줄어요.', weak: '무리해서 벌면 몸이 먼저 지쳐요. 큰 한 방보다 꾸준히 들어오는 돈과 자동으로 쌓이는 저축이 훨씬 잘 맞아요.' }[power]]],
+      ['사람과 배움', [...pick([0, 4]), ...(pairs.length ? pairs : ['여덟 글자의 땅 글자끼리 크게 부딪히거나 얽히지 않아요. 집안, 일, 관계를 각각 차분하게 꾸려 가는 편이에요.'])]],
+      ['나를 채우는 쉬는 법', [MORE.rest[lack]]]
     ];
     const now = cur < 0 ? null : r.luck[cur], next = r.luck[cur + 1];
     const say = x => `${LUCK[S.god(me, x.s)]} 생활에서는 ${LAND[(S.BE[x.b] - e + 5) % 5]}`;
@@ -144,5 +153,5 @@ const Deep = (() => {
     });
     return { topics, luck, months };
   };
-  return { read };
+  return { read, LOVE };
 })();
