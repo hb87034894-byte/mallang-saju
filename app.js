@@ -24,7 +24,7 @@ const inl = i => svg(i).replace(' width="600" height="600"', ` role="img" aria-l
 const sunI = '<circle cx="30" cy="30" r="15" fill="#ffd23c"/>', cl = (c, y = 0) => `<path transform="translate(0 ${y})" d="M16 44a10 10 0 0 1 2-20 14 14 0 0 1 27 3 9 9 0 0 1-1 17z" fill="${c}"/>`;
 const SKY = [cl('#c9b3b8', -8) + '<path d="M20 42l-4 10M31 42l-4 10M42 42l-4 10" stroke="#9fd0ff" stroke-width="4" stroke-linecap="round"/>', cl('#e2d0d3'), '<circle cx="40" cy="22" r="12" fill="#ffd23c"/>' + cl('#fff', 4), sunI,
   sunI + Array.from({ length: 8 }, (_, i) => `<path d="M30 9V3" transform="rotate(${i * 45} 30 30)" stroke="#ffd23c" stroke-width="5" stroke-linecap="round"/>`).join('')];
-const star = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.200 4.900 1.400 7.200L12 18l-6.200 3.500 1.400-7.200L2 9.400l7-.8z" fill="${on ? '#ffd23c' : '#c92c1e'}"/></svg>`;
+const star = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7 .8-5.200 4.900 1.400 7.200L12 18l-6.200 3.500 1.400-7.200L2 9.400l7-.8z" fill="${on ? '#ffd23c' : '#94190e'}"/></svg>`;
 
 const HAP = [1,0,11,10,9,8,7,6,5,4,3,2];
 const months = r => Array.from({ length: 12 }, (_, i) => {
@@ -52,7 +52,7 @@ const show = (o, demo) => {
   // 별점: [돈, 사랑, 일, 건강] 기본값에 일지 관계와 부족한 기운을 더한다
   const st = [...t.st], b = D.b, add = (i, n) => st[i] = Math.max(1, Math.min(5, st[i] + n));
   if (b === 6) add(1, 1); if (b === 3 || b === 11) add(2, 1); if (b === 1) add(3, -1); if (b === 0) add(1, -1); if (!r.el[1]) add(3, 1); if (r.el[1] >= 4) add(3, -1);
-  const mo = months(r), hi = Math.max(...mo.map(x => x.v)), best = mo.filter(x => x.v === hi).slice(0, 3).map(x => x.m + '월').join(', ');
+  const yr = Year.read(r), mo = months(r), hi = Math.max(...mo.map(x => x.v)), best = mo.filter(x => x.v === hi).slice(0, 3).map(x => x.m + '월').join(', ');
   const cy = now.getFullYear(), cur = r.luck.findLastIndex(x => x.year <= cy);
   last = { r, t, nick: o.nick, best, D, demo: !!demo }; duoReset();
   $('out').innerHTML = `
@@ -61,8 +61,12 @@ const show = (o, demo) => {
 <p class="sm note">양력 ${r.solar.y}년 ${r.solar.m}월 ${r.solar.d}일, 음력 ${L.y}년 ${L.leap ? '윤' : ''}${L.m}월 ${L.d}일.${r.unsure ? ' 이날은 절기가 바뀌는 날이라 태어난 시간에 따라 월주나 년주가 달라질 수 있어요.' : ''}</p></div>
 <div><h2>오행 밸런스</h2><div style="margin-top:18px">${r.el.map((n, i) => `<div class="bar"><span class="jua" style="color:${col(i)};font-size:19px">${TXT.el[i]} ${TXT.elName[i]}</span><u><i style="width:${n / tot * 100}%;background:${col(i)}"></i></u><span>${n}</span></div>`).join('')}</div>
 <p class="note"><b>${tops.map(i => TXT.elName[i]).join(', ')} 기운이 ${tops.length > 1 ? '나란히 ' : ''}가장 많아요.</b> ${TXT.much[top]}</p><p class="note"><b>${low.map(i => TXT.elName[i]).join(', ')} 기운을 채워 주세요.</b> 행운템은 ${low.length > 1 ? low.map(i => TXT.need[i][0]).join(', ') : TXT.need[low[0]].join(', ')}.</p></div></div></section>
-<section class="yr"><div class="in"><div class="two"><div><h2>2027년, ${t.y}</h2><p class="big">${t.yt}</p><p>${TXT.rel[D.b] || TXT.relPlain}</p>${[11, 3, 7].includes(Y.b) ? '<p style="margin-top:10px">참고로 돼지, 토끼, 양띠는 삼재의 마지막 해예요. 짐을 내려놓는 해라고 생각하면 가벼워요.</p>' : ''}<p class="tip">올해의 한 가지: ${t.tip}</p></div>
-<div>${['돈', '사랑', '일', '건강'].map((n, i) => `<div class="star"><span class="jua">${n}</span><span role="img" aria-label="별 5개 중 ${st[i]}개">${[0,1,2,3,4].map(k => star(k < st[i])).join('')}</span></div>`).join('')}</div></div>
+<section class="yr"><div class="in"><div class="two"><div><h2>2027년, ${t.y}</h2><p class="big">${t.yt}</p><p class="tip">올해의 한 가지: ${t.tip}</p></div>
+<div class="jm">${[['丁', '하늘 글자 정화', yr.sky, 1], ['未', '땅 글자 미토', yr.land, 2]].map(x => `<div><b style="background:${col(x[3])}">${x[0]}</b><p>${x[1]}<br><span class="jua" style="font-size:20px">나에게는 ${x[2]}</span><br><span class="sm">${TXT.luck[x[2]].replace('시기', '기운')}</span></p></div>`).join('')}</div></div>
+<h3 style="margin-top:40px">땅 글자 미토가 내 사주를 만나면</h3><p style="margin-top:8px">${yr.earth}</p>
+<div class="rel">${yr.rows.map(x => `<div><b style="background:${col(Saju.BE[x.b])}">${JH[x.b]}</b><div><span class="sm">${x.pos}, ${x.area}</span><br><span class="jua" style="font-size:20px">${x.mood}</span> <span class="sm">${x.name}</span><p>${x.text}</p></div></div>`).join('')}</div>
+${yr.extra.map(x => `<p class="note">${x}</p>`).join('')}${[11, 3, 7].includes(Y.b) ? '<p class="note">참고로 돼지, 토끼, 양띠는 삼재의 마지막 해예요. 짐을 내려놓는 해라고 생각하면 가벼워요.</p>' : ''}
+<h3 style="margin-top:40px">분야별로 자세히</h3><div class="area">${['돈', '사랑', '일', '건강'].map((n, i) => `<div><div class="star"><span class="jua">${n}</span><span role="img" aria-label="별 5개 중 ${st[i]}개">${[0,1,2,3,4].map(k => star(k < st[i])).join('')}</span></div><p>${yr.areas[i]}</p></div>`).join('')}</div>
 <h3 style="margin-top:40px">월별 운세 날씨</h3><p>가장 화창한 달은 ${best}이에요.</p><div class="mon">${mo.map(x => `<div><span class="jua">${x.m === 1 ? '2028년 1월' : x.m + '월'}</span><svg viewBox="0 0 60 60" aria-hidden="true">${SKY[x.v]}</svg><span class="sm">${TXT.sky[x.v]}</span></div>`).join('')}</div><p class="sm note">사주의 새해는 입춘인 2월 4일에 시작해서 2월부터 보여 드려요.</p></div></section>
 <section class="white"><div class="in"><h2>연애, 일, 돈</h2><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:20px">${[['연애', t.love], ['일', t.work], ['돈', t.money]].map(x => `<div><h3 style="color:var(--deep);margin-bottom:8px">${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>
 <section class="yel"><div class="in"><h2>10년마다 바뀌는 대운</h2><p style="margin-top:8px">${cur < 0 ? `첫 대운은 ${r.luck[0].year}년에 시작해요.` : `지금은 ${TXT.luck[Saju.god(D.s, r.luck[cur].s)]}예요.`}</p><div class="luck" tabindex="0" role="group" aria-label="대운 흐름">${r.luck.map((x, i) => `<div${i === cur ? ' class="now"' : ''}><span class="jua" style="font-size:22px">${x.age}세${i === cur ? ', 지금' : ''}</span><br><span class="sm">${x.year}년부터<br>${G[x.s]}${J[x.b]} ${Saju.god(D.s, x.s)}</span><p style="margin-top:6px;line-height:1.4">${TXT.luck[Saju.god(D.s, x.s)]}</p></div>`).join('')}</div></div></section>

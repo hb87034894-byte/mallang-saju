@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>말랑 사주</title>
-<meta name="claude:search" content="재미로 보는 한국어 사주 앱. 생년월일과 태어난 시간을 넣으면 사주팔자, 오행, 성격과 연애 풀이, 2027년 신년운세, 월별 운세 날씨, 대운을 귀여운 캐릭터로 보여 준다. 다른 사람의 생일을 더하면 친구나 연애 궁합 점수도 나온다. 빨간 하늘과 복슬복슬한 양이 있는 밝은 화면이며, 결과를 이미지 카드나 글로 공유할 수 있다. 만세력, 운세, 궁합, fortune, Korean four pillars.">
+<meta name="claude:search" content="재미로 보는 한국어 사주 앱. 생년월일과 태어난 시간을 넣으면 사주팔자, 오행, 성격과 연애 풀이, 2027년 신년운세와 그해 글자가 내 사주와 만나는 풀이, 월별 운세 날씨, 대운을 귀여운 캐릭터로 보여 준다. 다른 사람의 생일을 더하면 친구나 연애 궁합 점수도 나온다. 빨간 하늘과 복슬복슬한 양이 있는 밝은 화면이며, 결과를 이미지 카드나 글로 공유할 수 있다. 만세력, 운세, 궁합, fortune, Korean four pillars.">
 <meta name="description" content="생일을 넣으면 내 캐릭터와 2027년 운세, 우리 궁합까지. 재미로 보는 사주.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="말랑 사주"><meta property="og:description" content="생일을 넣으면 내 캐릭터와 2027년 운세, 우리 궁합까지. 재미로 보는 사주.">
@@ -64,6 +64,10 @@ small,.sm{font-size:13.5px;line-height:1.5;font-weight:400}
 .star{display:grid;grid-template-columns:52px 1fr;align-items:center;margin-top:8px;font-size:20px}.star span{display:flex;gap:2px;line-height:1}
 .star svg{width:27px;height:27px;vertical-align:middle}
 .tip{display:inline-block;background:#fff;color:var(--ink);border-radius:16px;padding:10px 16px;margin-top:18px}
+.jm{display:grid;gap:12px;align-content:start}.jm>div,.rel>div{display:flex;gap:16px;align-items:center;background:var(--deep);border-radius:22px;padding:14px 18px}
+.jm b,.rel b{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:18px;font:400 36px/1 Jua,serif;border:2px solid #ffffff55}
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px;margin-top:18px}.rel>div{align-items:flex-start}.rel p{margin-top:4px}
+.area{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px;margin-top:18px}.area>div{background:var(--deep);border-radius:22px;padding:14px 18px}.area .star{margin:0 0 8px}
 .mon{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:20px}
 .mon div{background:var(--deep);border-radius:18px;padding:12px 4px;text-align:center}.mon svg{width:52px;display:block;margin:2px auto}
 .luck{display:flex;gap:10px;overflow-x:auto;margin-top:20px;padding:4px 4px 12px}
@@ -125,5 +129,5 @@ footer{background:var(--ink);color:#fff;padding:26px max(5vw,16px)}footer p{max-
  <div id="duo-out" tabindex="-1" style="outline:0;scroll-margin-top:16px"></div>
 </div></section>
 <footer><p class="sm">재미로 보는 풀이예요. 중요한 결정은 사주 말고 나를 믿어 주세요. 한국 출생을 기준으로 계산하며, 태어난 시간은 서울의 실제 해 위치에 맞춰 30분 늦춰 봅니다. 밤 11시 30분부터는 다음 날로 계산하므로 다른 만세력과 결과가 다를 수 있어요.</p></footer>
-<script src="saju.js"></script><script src="text.js"></script><script src="duo.js"></script><script src="app.js"></script>
+<script src="saju.js"></script><script src="text.js"></script><script src="year.js"></script><script src="duo.js"></script><script src="app.js"></script>
 </body></html>
