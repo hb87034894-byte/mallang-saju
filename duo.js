@@ -39,5 +39,5 @@ const Duo = (() => {
     return { score, title: TIER.find(t => score >= t[0])[love ? 1 : 2], tip: TIP[love ? 'love' : 'pal'][q],
       rows: [['성격', ...stem], ['속마음', ...BR[q]], ['오행', fill ? '빈 곳을 채워 주는 사이' : '각자 알아서 잘 사는 사이', fill || '서로에게 기대기보다 나란히 걷는 쪽이에요. 간섭이 적어서 오히려 편해요.']] };
   };
-  return { run, jo };
+  return { run, jo, br };
 })();
